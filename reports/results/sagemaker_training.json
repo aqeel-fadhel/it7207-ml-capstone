@@ -1,0 +1,53 @@
+{
+  "job_name": "ai4i-failure-xgb-20261213-134416",
+  "status": "Completed",
+  "instance_type": "ml.m5.large",
+  "instance_count": 1,
+  "container": "sagemaker-xgboost:1.7-1",
+  "hyperparameters": {
+    "objective": "binary:logistic",
+    "eval_metric": "logloss",
+    "max_depth": "4",
+    "eta": "0.1",
+    "subsample": "0.8",
+    "min_child_weight": "1",
+    "tree_method": "hist",
+    "seed": "42",
+    "num_round": "200"
+  },
+  "training_time_seconds": 124,
+  "billable_time_seconds": 124,
+  "wall_clock_seconds_incl_startup": 180.9,
+  "start_time": "2026-12-13 13:44:58.638000+00:00",
+  "end_time": "2026-12-13 13:47:02.903000+00:00",
+  "final_metrics": [
+    {
+      "name": "validation:logloss",
+      "value": 0.04194999858736992
+    },
+    {
+      "name": "train:logloss",
+      "value": 0.010370000265538692
+    }
+  ],
+  "model_tar_bytes": 71251,
+  "model_file_bytes": 192474,
+  "model_file_sha256": "84853009c40d56ef642a7923207e70ff26d6976a2cce83a551165f1bb237528e",
+  "model_version": "1.0.0",
+  "validation_metrics_job_model": {
+    "accuracy": 0.986,
+    "precision_1": 0.8261,
+    "recall_1": 0.7451,
+    "f1_1": 0.7835,
+    "tn": 1441,
+    "fp": 8,
+    "fn": 13,
+    "tp": 38,
+    "n": 1500
+  },
+  "consistency_vs_local_model": {
+    "rows_compared": 1500,
+    "class_agreement": 1.0,
+    "max_abs_score_difference": 0.0
+  }
+}

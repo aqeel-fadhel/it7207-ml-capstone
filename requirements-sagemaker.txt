@@ -1,0 +1,11 @@
+# Extra packages for the AWS Academy SageMaker notebook instance (kernel: conda_python3,
+# Python 3.10.20). Versions are the ones the capstone run used on 13 Dec 2026, us-east-1.
+# Preinstalled there and left as they were: sagemaker 2.189.0, boto3 1.44.21, pandas 2.3.3.
+# numpy and cloudpickle are pinned to the preinstalled versions so the SageMaker SDK keeps
+# working. xgboost is pinned to match the SageMaker XGBoost 1.7-1 container.
+xgboost==1.7.6
+numpy==1.26.4
+cloudpickle==2.2.1
+scikit-learn==1.7.2
+matplotlib==3.10.9
+pytest==9.2.0

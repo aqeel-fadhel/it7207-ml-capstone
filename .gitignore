@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets and local AWS config - never commit
+.env
+.env.*
+*.env
+.aws/
+credentials
+*.pem
+*.key
+config.local.*
+aws_state.json
+
+# Private assessment evidence (account IDs, role ARNs)
+private/
+
+# Brief / cover sheet stay out of the public repo
+*.docx
+
+# Upload/export bundles
+*.zip
+
+# Full export from the AWS notebook (contains account details in private/ and notebook outputs)
+cloud_export/
+
+# Screenshots show account ID and student ID - Moodle only
+evidence/
+
+# Kept on purpose: notebooks/run_in_sagemaker.ipynb with its outputs. It was checked
+# for account IDs, role ARNs and student ID before committing; re-check after any re-run.
+
+# Moodle-only material (cover sheet, final report export)
+submission/

@@ -1,0 +1,27 @@
+[
+  {
+    "case": "missing field",
+    "expected": "rejected by client before AWS: torque_nm missing",
+    "record": {"type": "M", "air_temperature_k": 298.1, "process_temperature_k": 308.6, "rotational_speed_rpm": 1551, "tool_wear_min": 0}
+  },
+  {
+    "case": "unsupported Type",
+    "expected": "rejected by client before AWS: type 'X' not in L/M/H",
+    "record": {"type": "X", "air_temperature_k": 298.1, "process_temperature_k": 308.6, "rotational_speed_rpm": 1551, "torque_nm": 42.8, "tool_wear_min": 0}
+  },
+  {
+    "case": "non-numeric value",
+    "expected": "rejected by client before AWS: air_temperature_k 'hot' not numeric",
+    "record": {"type": "L", "air_temperature_k": "hot", "process_temperature_k": 308.6, "rotational_speed_rpm": 1551, "torque_nm": 42.8, "tool_wear_min": 0}
+  },
+  {
+    "case": "non-finite value",
+    "expected": "rejected by client before AWS: torque_nm must be finite",
+    "record": {"type": "H", "air_temperature_k": 298.1, "process_temperature_k": 308.6, "rotational_speed_rpm": 1551, "torque_nm": "inf", "tool_wear_min": 0}
+  },
+  {
+    "case": "physically implausible value (extra)",
+    "expected": "rejected by client before AWS: rotational_speed_rpm outside 0-5000",
+    "record": {"type": "L", "air_temperature_k": 298.1, "process_temperature_k": 308.6, "rotational_speed_rpm": -200, "torque_nm": 42.8, "tool_wear_min": 0}
+  }
+]

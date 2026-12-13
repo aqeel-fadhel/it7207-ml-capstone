@@ -1,0 +1,105 @@
+{
+  "inference": {
+    "source": "endpoint",
+    "records_sent": 1500,
+    "labels_sent": false,
+    "model_version": "1.0.0",
+    "endpoint": "ai4i-failure-xgb-ep-20261213-134825",
+    "bulk": {
+      "requests": 15,
+      "rows_per_request": 100,
+      "total_seconds": 0.453
+    },
+    "single_request_latency": {
+      "requests": 20,
+      "min_ms": 10.8,
+      "median_ms": 11.8,
+      "p95_ms": 14.0,
+      "max_ms": 15.3,
+      "note": "client-side round trip from this machine, one record per request"
+    }
+  },
+  "threshold": 0.5,
+  "test_class_counts": {
+    "0": 1449,
+    "1": 51
+  },
+  "deployed_model": {
+    "accuracy": 0.9893,
+    "precision_1": 0.8889,
+    "recall_1": 0.7843,
+    "f1_1": 0.8333,
+    "tn": 1444,
+    "fp": 5,
+    "fn": 11,
+    "tp": 40,
+    "n": 1500
+  },
+  "majority_baseline": {
+    "accuracy": 0.966,
+    "precision_1": 0.0,
+    "recall_1": 0.0,
+    "f1_1": 0.0,
+    "tn": 1449,
+    "fp": 0,
+    "fn": 51,
+    "tp": 0,
+    "n": 1500
+  },
+  "consistency_check": {
+    "compared_with": "model/sagemaker_job/xgboost-model",
+    "rows_compared": 1500,
+    "class_agreement": 1.0,
+    "max_abs_score_difference": 0.0,
+    "cases": [
+      {
+        "row_index": 0,
+        "record_id": 1530,
+        "deployed_score": 0.0001012,
+        "local_score": 0.0001012,
+        "deployed_class": 0,
+        "local_class": 0
+      },
+      {
+        "row_index": 1,
+        "record_id": 8573,
+        "deployed_score": 0.0001072,
+        "local_score": 0.0001072,
+        "deployed_class": 0,
+        "local_class": 0
+      },
+      {
+        "row_index": 2,
+        "record_id": 4331,
+        "deployed_score": 0.0022325,
+        "local_score": 0.0022325,
+        "deployed_class": 0,
+        "local_class": 0
+      },
+      {
+        "row_index": 35,
+        "record_id": 1392,
+        "deployed_score": 0.9653252,
+        "local_score": 0.9653252,
+        "deployed_class": 1,
+        "local_class": 1
+      },
+      {
+        "row_index": 49,
+        "record_id": 3830,
+        "deployed_score": 0.8031714,
+        "local_score": 0.8031714,
+        "deployed_class": 1,
+        "local_class": 1
+      },
+      {
+        "row_index": 104,
+        "record_id": 927,
+        "deployed_score": 0.9719502,
+        "local_score": 0.9719502,
+        "deployed_class": 1,
+        "local_class": 1
+      }
+    ]
+  }
+}

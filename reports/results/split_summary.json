@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "method": "stratified 70/15/15 (train_test_split twice)",
+  "train": {
+    "rows": 7000,
+    "class_0": 6763,
+    "class_1": 237,
+    "failure_percent": 3.39
+  },
+  "validation": {
+    "rows": 1500,
+    "class_0": 1449,
+    "class_1": 51,
+    "failure_percent": 3.4
+  },
+  "test": {
+    "rows": 1500,
+    "class_0": 1449,
+    "class_1": 51,
+    "failure_percent": 3.4
+  }
+}

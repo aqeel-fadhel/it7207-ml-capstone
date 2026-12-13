@@ -1,0 +1,112 @@
+{
+  "selection_rule": "highest validation F1 for class 1; ties keep the simpler xgb_base",
+  "selected": "xgb_derived",
+  "test_set_used": false,
+  "environment": {
+    "python": "3.10.20",
+    "platform": "Linux-6.12.116-143.222.amzn2023.x86_64-x86_64-with-glibc2.34",
+    "packages": {
+      "xgboost": "1.7.6",
+      "scikit-learn": "1.7.2",
+      "pandas": "2.3.3",
+      "numpy": "1.26.4",
+      "matplotlib": "3.10.9",
+      "boto3": "1.44.21"
+    }
+  },
+  "results": {
+    "majority_baseline": {
+      "settings": {
+        "strategy": "most_frequent",
+        "predicts": 0
+      },
+      "validation": {
+        "accuracy": 0.966,
+        "precision_1": 0.0,
+        "recall_1": 0.0,
+        "f1_1": 0.0,
+        "tn": 1449,
+        "fp": 0,
+        "fn": 51,
+        "tp": 0,
+        "n": 1500
+      }
+    },
+    "xgb_base": {
+      "settings": {
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "max_depth": 4,
+        "eta": 0.1,
+        "subsample": 0.8,
+        "min_child_weight": 1,
+        "tree_method": "hist",
+        "seed": 42,
+        "num_round": 200,
+        "threshold": 0.5,
+        "use_derived_features": false,
+        "features": [
+          "type_code",
+          "air_temperature_k",
+          "process_temperature_k",
+          "rotational_speed_rpm",
+          "torque_nm",
+          "tool_wear_min"
+        ]
+      },
+      "reason": "Main classifier: XGBoost on the six encoded inputs.",
+      "train_runtime_seconds": 0.125,
+      "validation": {
+        "accuracy": 0.9827,
+        "precision_1": 0.8205,
+        "recall_1": 0.6275,
+        "f1_1": 0.7111,
+        "tn": 1442,
+        "fp": 7,
+        "fn": 19,
+        "tp": 32,
+        "n": 1500
+      },
+      "validation_average_precision": 0.7637
+    },
+    "xgb_derived": {
+      "settings": {
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "max_depth": 4,
+        "eta": 0.1,
+        "subsample": 0.8,
+        "min_child_weight": 1,
+        "tree_method": "hist",
+        "seed": 42,
+        "num_round": 200,
+        "threshold": 0.5,
+        "use_derived_features": true,
+        "features": [
+          "type_code",
+          "air_temperature_k",
+          "process_temperature_k",
+          "rotational_speed_rpm",
+          "torque_nm",
+          "tool_wear_min",
+          "power_w",
+          "temp_diff_k"
+        ]
+      },
+      "reason": "Controlled change: add power_w = torque x angular speed and temp_diff_k = process - air temperature. Power and heat dissipation are known failure mechanisms in this dataset's documentation, and giving them explicitly may let shallow trees separate them with fewer splits.",
+      "train_runtime_seconds": 0.132,
+      "validation": {
+        "accuracy": 0.986,
+        "precision_1": 0.8261,
+        "recall_1": 0.7451,
+        "f1_1": 0.7835,
+        "tn": 1441,
+        "fp": 8,
+        "fn": 13,
+        "tp": 38,
+        "n": 1500
+      },
+      "validation_average_precision": 0.8405
+    }
+  }
+}

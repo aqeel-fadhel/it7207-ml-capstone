@@ -1,0 +1,26 @@
+[
+  {
+    "endpoint_name": "ai4i-failure-xgb-ep-20261213-134825",
+    "endpoint_config": "ai4i-failure-xgb-cfg-20261213-134825",
+    "model_name": "ai4i-failure-xgb-v1-0-0-20261213-134823",
+    "model_source": "job",
+    "model_version": "1.0.0",
+    "instance_type": "ml.m5.large",
+    "status": "InService",
+    "seconds_to_in_service": 211.3,
+    "created": "2026-12-13 13:48:25.886000+00:00",
+    "deployment_number": 1
+  },
+  {
+    "endpoint_name": "ai4i-failure-xgb-ep-20261213-135522",
+    "endpoint_config": "ai4i-failure-xgb-cfg-20261213-135522",
+    "model_name": "ai4i-failure-xgb-v1-0-0-20261213-135521",
+    "model_source": "job",
+    "model_version": "1.0.0",
+    "instance_type": "ml.m5.large",
+    "status": "InService",
+    "seconds_to_in_service": 211.3,
+    "created": "2026-12-13 13:55:23.103000+00:00",
+    "deployment_number": 2
+  }
+]

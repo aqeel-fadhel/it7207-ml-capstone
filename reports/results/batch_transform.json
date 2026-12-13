@@ -1,0 +1,13 @@
+{
+  "job_name": "ai4i-failure-xgb-batch-20261213-140008",
+  "model_name": "ai4i-failure-xgb-v1-0-0-20261213-140007",
+  "model_source": "job",
+  "model_version": "1.0.0",
+  "instance_type": "ml.m5.large",
+  "status": "Completed",
+  "records": 1500,
+  "processing_seconds": 122.709,
+  "total_seconds_incl_startup": 290.668,
+  "wall_clock_seconds": 300.9,
+  "output_file": "batch_raw_output.csv"
+}

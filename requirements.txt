@@ -1,0 +1,12 @@
+# Tested with Python 3.13 locally. xgboost is pinned to 1.7.6 to match the
+# SageMaker built-in XGBoost 1.7-1 container used for training and hosting.
+xgboost==1.7.6
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+matplotlib==3.11.2
+boto3==1.44.23
+pytest==9.2.0
+# Needed only where SageMaker jobs/endpoints are launched (e.g. SageMaker Studio,
+# where it is preinstalled). Use the version the tutor-approved setup provides.
+# sagemaker>=2.200,<3
